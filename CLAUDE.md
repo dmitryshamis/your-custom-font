@@ -81,8 +81,10 @@ Put your scripts in `scripts/`, your intermediate files in `work/` and the draft
 5. **Joins.** Add the pairs from section 7 as ligatures in the liga feature, so they swap in automatically when the pair is typed. Only use a double (ll, ss) if it really differs from two single letters.
 6. **Accents.** Build the accented letters (é è ü ê ñ ç å š and their capitals) from their own letters plus their own accent marks. Don't draw accents for them.
 7. **Spacing.** Set each character's side spacing from its own drawing, with a small even gap. Only add kerning for pairs that clearly collide or float apart in the proof, and list every pair you add so they can check it.
-8. **Make a test version.** Build a draft of the font, for the proof only. Don't make the final files yet.
-9. **Proof it and get their approval.** Make a one-page HTML proof that uses the draft font and shows:
+8. **Name every character's glyph by its standard name.** Some apps, Canva among them, ignore the font's character map and rebuild it from glyph names, so a character whose glyph has the wrong name falls back to the app's default font. Give each character's default glyph its standard name (`bullet`, `minus`, `asterisk`, or `uniXXXX` for anything without one). Never point two characters at one shared glyph, and never leave the default as a suffixed copy like `bullet.1`: if two characters should look the same, give each its own named copy of the same outline. Alternates keep their suffixes (`a.alt1`).
+9. **Cover the look-alikes.** Text pasted from elsewhere often uses look-alike characters, so map the drawings they already made onto them, each as its own named copy (step 8): their bullet onto ● ∙ ◦ (U+25CF, U+2219, U+25E6) as well as •; their hyphen onto − (minus, U+2212) and ‐ (U+2010); their asterisk onto ∗ (U+2217); their > onto › (U+203A). Only reuse drawings they made: don't add characters they didn't draw. Before the proof, check that each of these characters and every drawn character maps to a glyph with its own standard name.
+10. **Make a test version.** Build a draft of the font, for the proof only. Don't make the final files yet.
+11. **Proof it and get their approval.** Make a one-page HTML proof that uses the draft font and shows:
    - a text box at the top where they can type anything and see it in their font as they type, at a size they can adjust (20px to 80px)
    - every character at a large size
    - real text at 20px and 40px: their name, "Thank you", "Today", a date, a price, and a short sentence with double letters
@@ -98,7 +100,7 @@ Put your scripts in `scripts/`, your intermediate files in `work/` and the draft
    - Anything about the shape of a letter means they need to redraw it. Tell them which ones. They'll redraw them on a fresh printout of that page and send you a scan of just that page.
 
    Then update the draft and the proof and ask them again.
-10. **Build the final files.** Once they approve, export an .otf (CFF outlines) to install on their computer and a .woff2 for the web. Use the name they gave you everywhere the font stores its name, so it shows up correctly in font menus. Start at version 0.1 and put the version in the file names (for example MyFont-v0.1.otf).
+12. **Build the final files.** Once they approve, export an .otf (CFF outlines) to install on their computer and a .woff2 for the web. Use the name they gave you everywhere the font stores its name, so it shows up correctly in font menus. Start at version 0.1 and put the version in the file names (for example MyFont-v0.1.otf).
 
 ## Write them a README for their font
 
@@ -109,6 +111,7 @@ Write a one-page `FONT-README.md` in this folder, in plain language. (Leave `REA
 - which characters are missing
 - which features to switch on (contextual alternates and ligatures) in apps that don't turn them on by default
 - that many apps hide these features behind a setting. In Canva, select the text, open Advanced settings and switch on Ligatures. That turns on both the joins and the rotating letter versions. Kerning is already on by default. Canva remembers Ligatures for the rest of that design, but every new design starts with it off, so build it into the templates they reuse. Some apps don't support these features at all, so test any app they plan to use.
+- that Canva's list buttons (bulleted and other list styles) draw their markers in Canva's own font, so their bullet can't appear there. To use their bullet in Canva, turn the list style off and type the bullet at the start of each line (Option+8 on a Mac, Alt+0149 on Windows); wrapped lines won't indent, so keep items to one line or one text box each. Typed or pasted symbols elsewhere use their drawings.
 - how to update it after a change: remove the old version first (Font Book on Mac, Settings > Fonts on Windows), install the new file, then quit and reopen any app that uses it, since apps hold on to the old font until they restart. For the web, replace the .woff2 and change its file name so browsers don't keep showing the cached copy. For Canva, Figma or similar tools, upload the new file again. Keep the font name the same so existing documents pick up the new version.
 - the permissions setup needed and where everything went (see "Permissions setup asks for" in `README.md`), and how to remove the tools later
 

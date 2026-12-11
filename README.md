@@ -117,6 +117,7 @@ Most apps turn both on by default. Where they don't:
 - **Word:** select the text, open **Format > Font > Advanced**, set **Ligatures** to **Standard and Contextual**, and tick **Use Contextual Alternates**.
 - **Pages and Keynote:** open **Format > Font > Advanced Options** (the gear) and set **Ligatures** to **Use Default**.
 - **Canva:** select the text, open **Advanced settings** and switch on **Ligatures**. That turns on both the joins and the rotating letter versions. Kerning (the spacing between letter pairs) is already on. Canva remembers Ligatures for the rest of that design, but every new design starts with it off, so build it into the templates you reuse.
+- **Canva lists:** Canva's list buttons draw their bullets in Canva's own font, so your bullet won't show there. Turn the list style off and type your bullet at the start of each line instead (Option+8 on a Mac, Alt+0149 on Windows). Wrapped lines won't indent, so keep each item to one line or give it its own text box.
 - **Figma:** both are on by default. Check under **Type details > Details**.
 - **Websites:** both are on by default in browsers.
 
