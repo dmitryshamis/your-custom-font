@@ -1,0 +1,27 @@
+# Tools uv installs
+.venv/
+__pycache__/
+
+# Your scans: keep your handwriting off GitHub
+*.pdf
+!drawing-template.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.heic
+
+# Built fonts and proofs
+*.otf
+*.ttf
+*.woff
+*.woff2
+*-proof.html
+
+# Work folders the build makes
+work/
+draft/
+scripts/
+output/
+.DS_Store
