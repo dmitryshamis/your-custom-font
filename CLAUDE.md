@@ -22,10 +22,11 @@ They should have put a PDF scan of their filled-in template in this folder: 600 
   - potracer: traces their drawings into outlines.
   - pypdfium2: reads the PDF.
   - Pillow, numpy and OpenCV: crop and measure the scan.
-- If `~/.local/bin/uv` doesn't exist, install uv with its official installer:
-  `curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh`
+- If uv isn't installed yet (`~/.local/bin/uv` on Mac and Linux, `%USERPROFILE%\.local\bin\uv.exe` on Windows), install it with its official installer:
+  - Mac and Linux: `curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh`
+  - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "$env:UV_NO_MODIFY_PATH=1; irm https://astral.sh/uv/install.ps1 | iex"`
   Claude Code's auto mode blocks this step, because it runs a program from the internet. Before running it, tell them to switch to ask-first mode (the mode picker next to the message box) and click **Allow** when asked. Never change their permission settings for them, and never add a settings file that pre-approves commands.
-- `UV_NO_MODIFY_PATH=1` leaves their shell settings alone, so plain `uv` won't work. Always call it as `~/.local/bin/uv`.
+- `UV_NO_MODIFY_PATH=1` leaves their shell settings alone, so plain `uv` won't work. Always call it by its full path: `~/.local/bin/uv` on Mac and Linux, `$env:USERPROFILE\.local\bin\uv.exe` on Windows. The commands below use the Mac path; swap in the Windows one there.
 - Install everything with `~/.local/bin/uv sync`. It installs the exact versions pinned in `pyproject.toml` and `uv.lock` into a hidden `.venv` folder here. Don't add or change packages unless something won't work without it. If you do, tell them first.
 - Run every script with `~/.local/bin/uv run`.
 

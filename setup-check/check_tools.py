@@ -42,7 +42,7 @@ def finish():
 
 # ---------------------------------------------------------------- 1. tools
 print("Tools")
-uv = Path.home() / ".local/bin/uv"
+uv = Path.home() / ".local/bin" / ("uv.exe" if sys.platform == "win32" else "uv")
 if uv.exists() or shutil.which("uv"):
     ok(f"uv is installed ({uv if uv.exists() else shutil.which('uv')})")
 else:

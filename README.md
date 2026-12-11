@@ -76,7 +76,7 @@ Setup asks for three kinds of permission. None of them needs your password, and 
 
 | Permission | What it does | Where it goes |
 |---|---|---|
-| **Download and run uv's official installer** | Installs **uv**, a small free tool that downloads Python and the other tools for you. This is the only step that runs a program from the internet, so Claude Code asks you to click **Allow**. Auto mode blocks it, so use ask-first mode for this step. If uv is already installed, this step is skipped. | `~/.local/bin/uv` and `~/.local/bin/uvx` (in your user folder) |
+| **Download and run uv's official installer** | Installs **uv**, a small free tool that downloads Python and the other tools for you. This is the only step that runs a program from the internet, so Claude Code asks you to click **Allow**. Auto mode blocks it, so use ask-first mode for this step. If uv is already installed, this step is skipped. | `~/.local/bin/uv` and `uvx` (in your user folder; on Windows, `.local\bin` inside your user folder) |
 | **Download Python and the font tools** | uv downloads its own copy of Python 3.12 and six free tools, at the exact versions listed in `pyproject.toml`: fontTools (builds the font), potracer (traces your drawings), pypdfium2 (reads the PDF), and Pillow, numpy and OpenCV (crop and measure the scan). | Python: `~/.local/share/uv`. Tools: a hidden `.venv` folder inside this folder. uv's download cache: `~/.cache/uv`. About 320 MB in all. |
 | **Run scripts and write files in this folder** | Runs the scripts that read your scan and build the font, and saves everything they make here. | This folder only |
 
@@ -84,7 +84,7 @@ Setup also needs an internet connection, to reach uv's website, GitHub and the P
 
 **What it doesn't touch:** your shell settings (uv is told not to edit them), Homebrew, any Python you already have, and anything outside the places listed above.
 
-**To remove it all later**, delete these: `~/.local/bin/uv`, `~/.local/bin/uvx`, `~/.local/share/uv`, `~/.cache/uv`, and the `.venv` folder in here. Your font keeps working after that, because an installed font doesn't need any of these tools.
+**To remove it all later**, delete these: `~/.local/bin/uv`, `~/.local/bin/uvx`, `~/.local/share/uv`, `~/.cache/uv`, and the `.venv` folder in here. On Windows: `.local\bin\uv.exe` and `uvx.exe` in your user folder, `%APPDATA%\uv`, `%LOCALAPPDATA%\uv`, and the `.venv` folder. Your font keeps working after that, because an installed font doesn't need any of these tools.
 
 **Good to know:** because your shell settings are left alone, typing `uv` in Terminal won't work on its own. Use `~/.local/bin/uv` instead. Claude already does this.
 
