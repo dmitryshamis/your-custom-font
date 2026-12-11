@@ -135,7 +135,7 @@ if dpis and not low:
     ok(f"scanned at about {round(min(dpis))} dpi")
 
 # Corner squares, then page order (match each page's footer to the template's).
-RES = 100  # dpi for these checks: plenty to find the squares and compare footers
+RES = 200  # dpi for these checks: plenty to find the squares and compare footers
 
 
 def render(doc, i):
@@ -169,7 +169,7 @@ def footer(a, squares):
     M = cv2.getAffineTransform(src, dst)
     flat = cv2.warpAffine(a, M, (TMPL_SHAPE[1], TMPL_SHAPE[0]), borderValue=255)
     y0, y1 = int(10.40 * RES), int(10.90 * RES)
-    return flat[y0:y1, int(0.45 * RES):int(8.05 * RES)]
+    return flat[y0:y1, int(7.35 * RES):int(8.05 * RES)]  # just the "N / 17" page number
 
 
 t0 = render(template, 1)
