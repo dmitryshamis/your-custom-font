@@ -35,13 +35,13 @@ Run the readiness check before any font work: `~/.local/bin/uv run setup-check/c
 
 - uv is installed, and every tool in `uv.lock` is installed at the right version and loads
 - the scan is one PDF that opens
-- it has the same number of pages as `drawing-template.pdf`
+- it has no more pages than `drawing-template.pdf` (skipping pages is fine)
 - it was scanned at about 600 dpi
 - all four black corner squares are on every page
-- the pages are in order (it matches each page's footer, with the section name and page number, to the template)
+- it can read the page number on every page, and no template page appears twice. It reports which template pages are there and which were skipped. Order doesn't matter: use the page numbers to know which page is which.
 - the tools work on the scan: reading a page, tracing a mark and building a test font with cubic outlines
 
-Tell them what passed, in a sentence. For each FIX, explain it in plain words and walk them through it, one item at a time. Usually that means rescanning or re-saving the PDF. If the page count is off because they filled in an older copy of the template, tell them they'll need to print `drawing-template.pdf` from this folder and fill that in. If the pages are only out of order, you may reorder them yourself, but tell them first. Run the check again after each fix. Don't start on the font until it says `READY`.
+Tell them what passed, in a sentence. For each FIX, explain it in plain words and walk them through it, one item at a time. Usually that means rescanning or re-saving the PDF. If they skipped pages, that's fine: tell them which ones, so they know those characters won't be in the font. If there are more pages than the template, or the pages don't match it, they may have filled in an older copy: tell them to print `drawing-template.pdf` from this folder and fill that in. Run the check again after each fix. Don't start on the font until it says `READY`.
 
 ## 4. Ask three questions, and wait for the answers
 
@@ -56,7 +56,7 @@ The font has to look like their handwriting. Never redraw, smooth, thicken, thin
 ## How the template is laid out (read this before you look at the scans)
 
 - Every page has a solid black square in each corner. Use the four squares to straighten and line up each page before you do anything else. The scan may be slightly rotated or not exactly to scale. Never stretch their ink to fit.
-- Page 1 is instructions. Skip it. Every other page has a section name at the top ("1 · Capitals", "4 · Punctuation"...), sometimes followed by "continued", and a page number at the bottom right ("4 / 15"). A new section can start partway down a page.
+- Page 1 is instructions. Skip it. Every other page has a section name at the top ("1 · Capitals", "4 · Punctuation"...), sometimes followed by "continued", and a page number at the bottom right ("4 / 17"). A new section can start partway down a page.
 - The sections, in order: 1 Capitals (A–Z, 5 boxes each), 2 Lowercase (a–z, 6 each), 3 Numbers (0–9, 5 each), 4 Punctuation, 5 Symbols, 6 Accents and international (3 each), 7 Joins (3 each, one pair per row) and Doubles (2 each, optional).
 - Each row is one character: a printed label on the left, then a row of boxes. In sections 4 to 6 and the Doubles there are two characters per row, side by side, each with its own label and boxes.
 - Every label has a small grey code printed under it. That code is the source of truth for which character the row is: "U+0041" is the Unicode character A, and a join like "t_h" is the pair t + h. Some labels also have a short name ("apostrophe + closing quote", "acute, for é"). If the big label and the code ever seem to disagree, trust the code.
@@ -113,7 +113,7 @@ Write a one-page `FONT-README.md` in this folder, in plain language. (Leave `REA
 
 ## Later updates
 
-When they send new drawings (a new scan of just the pages they redid is fine), run the readiness check on it too. A partial scan will fail the page-count check, and the order check won't run: that's expected. Still make sure the resolution and the corner squares pass, and work out which template page each one is from its section name and page number. Swap in only those characters and keep everything else exactly the same. Show them the proof again for approval, then bump the version number (0.1, 0.2...).
+When they send new drawings (a new scan of just the pages they redid is fine), run the readiness check on it too. A partial scan passes: the check reads each page number and lists which template pages it has. Swap in only those characters and keep everything else exactly the same. Show them the proof again for approval, then bump the version number (0.1, 0.2...).
 
 ## Once it's done, suggest rules
 

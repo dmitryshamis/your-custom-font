@@ -105,11 +105,11 @@ ok(f"{pdf_path.name} opens as one PDF")
 
 template = pdfium.PdfDocument(str(template_path))
 n_scan, n_tmpl = len(scan), len(template)
-if n_scan == n_tmpl:
-    ok(f"it has {n_scan} pages, the same as the template")
-else:
-    fix(f"it has {n_scan} pages, but the template has {n_tmpl}. Scan every page, including page 1, into one PDF. "
+if n_scan > n_tmpl:
+    fix(f"it has {n_scan} pages, but the template only has {n_tmpl}. Check for duplicate or extra pages. "
         "If you printed an older copy of the template, print drawing-template.pdf from this folder and fill that in.")
+else:
+    ok(f"it has {n_scan} of the template's {n_tmpl} pages (skipping pages is fine)")
 
 # Resolution: the pixel size of the scanned image on each page.
 low, no_image = [], []
@@ -202,16 +202,24 @@ if missing:
 else:
     ok("all four corner squares found on every page")
 
-if n_scan == n_tmpl and order:
-    wrong = [(p, m) for p, m, s in order if p != m]
+if order:
     unsure = [p for p, m, s in order if s < 0.5]
-    if wrong:
-        fix("pages are out of order: " + ", ".join(f"page {p} of the PDF looks like template page {m}" for p, m in wrong)
-            + ". Put the pages in order (page 1 first) and scan again, or tell Claude the right order.")
-    elif unsure:
+    seen = {}
+    for p, m, s in order:
+        seen.setdefault(m, []).append(p)
+    dupes = {m: ps for m, ps in seen.items() if len(ps) > 1}
+    if unsure:
         fix(f"couldn't read the page number on page(s) {unsure}. Check they're scanned upright and not smudged at the bottom.")
+    elif dupes:
+        fix("the same template page shows up more than once: " + "; ".join(
+            f"PDF pages {', '.join(map(str, ps))} all look like template page {m}" for m, ps in dupes.items())
+            + ". Remove the extra copy, or tell Claude which one to use.")
     else:
-        ok("pages are in order (page numbers match the template)")
+        got = sorted(seen)
+        skipped = [j for j in range(1, n_tmpl + 1) if j not in seen]
+        ok("read every page number: template page(s) " + ", ".join(map(str, got))
+           + (f"; skipped page(s) {', '.join(map(str, skipped))}" if skipped else "")
+           + (" (any order is fine)" if [m for _, m, _ in order] != got else ""))
 
 # ---------------------------------------------------------------- 3. tools on the scan
 print("\nTools on your scan")

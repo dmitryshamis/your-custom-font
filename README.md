@@ -27,7 +27,7 @@ Open **drawing-template.pdf** and print it:
 
 - **Actual size** (100%). Turn off "fit to page" or "scale to fit".
 - **US Letter** paper.
-- Every page, single-sided.
+- Every page you filled in, single-sided. Skipped a page? Leave it out.
 
 Page 1 has the instructions. The short version:
 
@@ -56,7 +56,7 @@ Claude reads the instructions in `CLAUDE.md` automatically. You don't need to pa
 Type **make my handwriting font** and press Enter. Claude will:
 
 1. **Set up the tools** (see below). It tells you what it's installing and why before it does anything.
-2. **Check you're ready.** A quick check makes sure the tools work and your scan is usable: one PDF, every page there and in order, 600 dpi, and all four black corner squares visible on each page. If anything needs fixing, Claude tells you what and walks you through it.
+2. **Check you're ready.** A quick check makes sure the tools work and your scan is usable: one PDF, every page number readable, 600 dpi, and all four black corner squares visible on each page. If anything needs fixing, Claude tells you what and walks you through it.
 3. **Ask you three questions:** what to call the font, what you'll use it for, and anything you always write a certain way.
 4. **Read your scan** and show you what it found: how many versions of each letter, and anything it couldn't read.
 5. **Build a draft and open a proof page.** You can type in your font, and click any letter to flag a problem.
