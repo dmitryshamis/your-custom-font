@@ -110,7 +110,7 @@ h4{font:600 11pt/1.2 "League Spartan",sans-serif;margin:.14in 0 .04in}
 .lab b{display:block;font:600 15pt/1.05 "League Spartan",sans-serif}
 .lab em{display:block;font-size:7.5pt;line-height:1.2;color:#5b6478;font-style:normal}
 .r2 .lab b{font-size:13pt;white-space:nowrap}.r2 .r{grid-template-columns:.7in 1fr}
-.bx{display:grid;gap:.06in}.n6{grid-template-columns:repeat(6,1fr)}.n5{grid-template-columns:repeat(5,1fr)}.n4{grid-template-columns:repeat(4,1fr)}.n3{grid-template-columns:repeat(3,1fr)}
+.bx{display:grid;gap:.06in}.n6{grid-template-columns:repeat(6,1fr)}.n5{grid-template-columns:repeat(5,1fr)}.n4{grid-template-columns:repeat(4,1fr)}.n3{grid-template-columns:repeat(3,1fr)}.n2{grid-template-columns:repeat(2,1fr)}
 .b{position:relative;height:.85in;border:1px solid #8b93a5;border-radius:2px}
 .b i{position:absolute;left:0;right:0;height:0}
 .b .cap{top:12%;border-top:1px dashed #c3c9d6}.b .xh{top:32%;border-top:1px dashed #c3c9d6}
